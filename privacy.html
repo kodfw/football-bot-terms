@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="축구봇.01 개인정보 처리방침">
+  <title>축구봇.01 개인정보 처리방침</title>
+  <style>
+    :root { color-scheme: light; --ink:#172033; --muted:#586579; --line:#e4e9f0; --accent:#16784b; --bg:#f5f7fa; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.75; }
+    main { width:min(880px, calc(100% - 32px)); margin:48px auto; background:#fff; border:1px solid var(--line); border-radius:18px; padding:clamp(24px,5vw,52px); box-shadow:0 12px 38px rgba(20,35,60,.06); }
+    h1 { margin:0 0 8px; font-size:clamp(28px,4vw,38px); line-height:1.25; }
+    .sub { color:var(--muted); margin:0 0 28px; }
+    h2 { font-size:20px; margin:30px 0 8px; padding-top:18px; border-top:1px solid var(--line); }
+    p, li { font-size:15px; }
+    ul { padding-left:22px; }
+    a { color:var(--accent); overflow-wrap:anywhere; }
+    .notice { background:#f0f8f3; border-left:4px solid var(--accent); padding:14px 16px; border-radius:8px; margin:22px 0; }
+    .note { background:#fff8e8; border-left:4px solid #c28a20; padding:14px 16px; border-radius:8px; margin:22px 0; }
+    nav { display:flex; gap:16px; flex-wrap:wrap; margin:0 0 24px; font-size:14px; }
+    footer { border-top:1px solid var(--line); margin-top:36px; padding-top:18px; color:var(--muted); font-size:13px; }
+  </style>
+</head>
+<body>
+<main>
+  <nav aria-label="관련 문서">
+    <a href="./">이용약관</a>
+    <a href="./privacy.html" aria-current="page">개인정보 처리방침</a>
+  </nav>
+  <h1>축구봇.01 개인정보 처리방침</h1>
+  <p class="sub">시행일 및 최종 수정일: 2026년 12월 21일</p>
+
+  <div class="notice">
+    이 방침은 Discord 봇인 축구봇.01을 사용할 때 봇 운영 코드가 어떤 정보를 처리하는지 설명합니다. Discord, Railway, GitHub 및 외부 축구·검색 데이터 제공자는 각자의 서비스에서 별도의 개인정보 처리방침을 적용합니다.
+  </div>
+
+  <h2>1. 처리하는 정보</h2>
+  <p>현재 축구봇.01의 코드 기준으로 다음 정보가 기능 제공과 운영 과정에서 처리될 수 있습니다.</p>
+  <ul>
+    <li><strong>선수 검색어:</strong> 이용자가 <code>/선수정보</code>에 입력한 선수 이름. 한국어 검색어는 한국어 이름을 찾기 위한 검색 및 캐시 키에 정규화된 형태로 저장될 수 있고, 검색된 영문 이름도 선수 정보 조회와 캐시에 사용될 수 있습니다.</li>
+    <li><strong>검색·축구 데이터 캐시:</strong> 경기 일정 및 결과, 구단 목록, 선수 프로필과 과거 소속팀 등 외부 데이터 제공자로부터 받은 공개 정보와 검색 결과가 봇의 <code>football_cache.json</code> 파일에 저장될 수 있습니다.</li>
+    <li><strong>운영 로그:</strong> 봇 시작·연결 상태, 데이터 갱신 성공 여부, 오류와 진단 정보가 로그에 기록될 수 있습니다. 오류 상황에 따라 외부 API 요청 주소나 검색어가 포함될 가능성이 있습니다.</li>
+  </ul>
+  <p>현재 코드에서는 Discord 이용자의 사용자명, 사용자 ID, 서버 ID, 채널 ID, 일반 채팅 메시지 내용을 별도로 수집해 캐시에 저장하도록 작성되어 있지 않습니다. 다만 Discord 자체는 Discord 서비스 제공을 위해 계정·이용·상호작용 정보를 처리할 수 있으며, 이에 대해서는 Discord 개인정보 처리방침이 적용됩니다.</p>
+
+  <h2>2. 정보 처리 목적</h2>
+  <ul>
+    <li>EPL·라리가 경기 일정과 결과를 제공하고 주기적으로 갱신하기 위해</li>
+    <li>선수 이름 검색, 선수 기본 정보 및 과거 소속팀 정보를 제공하기 위해</li>
+    <li>구단 정보를 검색하고 표시하기 위해</li>
+    <li>반복되는 외부 API 요청을 줄이고 응답 속도와 서비스 안정성을 높이기 위해 캐시를 사용하기 위해</li>
+    <li>오류 확인, 장애 대응 및 봇 운영 상태 점검을 위해</li>
+  </ul>
+
+  <h2>3. 외부 서비스로 전송되는 정보</h2>
+  <p>기능에 따라 필요한 검색어 또는 API 요청이 다음 외부 서비스로 전송될 수 있습니다.</p>
+  <ul>
+    <li><strong>football-data.org:</strong> EPL·라리가 경기 일정, 경기 결과 및 구단 데이터 요청</li>
+    <li><strong>TheSportsDB:</strong> 선수 이름을 통한 선수 프로필과 과거 소속팀 정보 검색</li>
+    <li><strong>Wikidata:</strong> 한국어 선수 이름 확인, 영문 이름·선수 정보 및 EPL·라리가 관련 경력 확인</li>
+    <li><strong>한국어 위키백과:</strong> Wikidata 검색을 보조하기 위한 한국어 문서 검색</li>
+  </ul>
+  <p>특히 <code>/선수정보</code>에 한국어 이름을 입력하면 해당 검색어가 Wikidata 및 한국어 위키백과 검색 요청에 사용될 수 있습니다. 검색된 영문 이름은 TheSportsDB 조회에 사용될 수 있습니다. 각 제공자는 자체 정책에 따라 요청 정보, 접속 정보 등을 처리할 수 있으며, 운영자는 해당 제공자의 처리 방식을 통제하지 않습니다.</p>
+  <p>봇 명령과 응답은 Discord를 통해 전달됩니다. <code>/선수정보</code>, <code>/팀정보</code>, <code>/epl일정</code>, <code>/라리가일정</code>의 결과는 기본적으로 명령을 실행한 채널에 표시될 수 있으므로 해당 채널을 볼 수 있는 사람이 결과를 확인할 수 있습니다.</p>
+
+  <h2>4. 보관 및 삭제</h2>
+  <p>봇은 조회 결과를 다시 활용하기 위해 <code>football_cache.json</code>에 캐시를 저장합니다. 현재 코드에는 캐시가 최신인지 판단하는 기준이 있으며, 경기·일반 검색 캐시는 약 2시간, 한국어 검색 결과 캐시는 약 7일, Wikidata 개별 항목 캐시는 약 30일을 기준으로 다시 조회하도록 되어 있습니다.</p>
+  <p><strong>중요:</strong> 위 기간은 캐시를 다시 사용할지 판단하는 기준이며, 해당 기간이 지나면 파일에서 자동 삭제된다는 의미는 아닙니다. 오래된 항목은 다시 조회될 때 덮어써질 수 있고, 별도 삭제나 저장소 초기화 전까지 파일에 남아 있을 수 있습니다. 실제 보관 기간은 호스팅 환경의 파일 보존 설정에도 영향을 받을 수 있습니다.</p>
+  <p>현재 봇에는 이용자가 직접 캐시를 조회·삭제하는 명령어가 없습니다. 검색어 또는 캐시 삭제를 요청하려면 봇이 초대된 Discord 서버의 관리자에게 문의해 운영자에게 전달해 주세요. 운영자는 요청 내용을 확인한 뒤 가능한 범위에서 관련 캐시를 수동으로 삭제할 수 있습니다.</p>
+
+  <h2>5. 제3자 서비스 및 호스팅</h2>
+  <p>봇은 Discord에서 명령을 받고 응답하며, Railway에서 실행됩니다. 이용약관·개인정보 처리방침 웹페이지는 GitHub Pages를 통해 제공됩니다. 각 서비스는 서비스 제공·보안·오류 진단 등을 위해 자체적으로 정보를 처리할 수 있으며, 해당 서비스의 정책을 확인해 주세요.</p>
+  <ul>
+    <li><a href="https://discord.com/privacy" target="_blank" rel="noopener noreferrer">Discord 개인정보 처리방침</a></li>
+    <li><a href="https://railway.com/legal/privacy" target="_blank" rel="noopener noreferrer">Railway 개인정보 처리방침</a></li>
+    <li><a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener noreferrer">GitHub 개인정보 처리방침</a></li>
+    <li><a href="https://www.football-data.org/about" target="_blank" rel="noopener noreferrer">football-data.org 개인정보 안내</a></li>
+    <li><a href="https://api.thesportsdb.com/docs_privacy_policy.php" target="_blank" rel="noopener noreferrer">TheSportsDB 개인정보 처리방침</a></li>
+    <li><a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy" target="_blank" rel="noopener noreferrer">Wikimedia Foundation 개인정보 처리방침</a></li>
+  </ul>
+
+  <h2>6. 안전 조치</h2>
+  <p>봇 인증 토큰과 외부 API 키는 소스 코드에 직접 작성하지 않고 호스팅 서비스의 환경변수로 설정하는 방식으로 운영합니다. 운영자는 인증 정보가 공개 저장소나 채팅에 노출되지 않도록 관리해야 합니다. 다만 인터넷 전송 및 저장 방식에 절대적인 보안을 보장할 수는 없습니다.</p>
+
+  <h2>7. 이용자의 문의 및 권리 요청</h2>
+  <p>개인정보 처리에 관한 문의, 열람·정정·삭제 요청은 축구봇.01이 초대된 Discord 서버의 관리자에게 전달해 주세요. 요청 확인을 위해 필요한 최소한의 정보만 안내해 주시고, 비밀번호·Discord 토큰·API 키 등 인증 비밀정보는 보내지 마세요.</p>
+
+  <h2>8. 아동·청소년 이용 안내</h2>
+  <p>Discord 및 각 외부 서비스의 연령 요건과 이용약관을 따라야 합니다. 봇 운영자는 이용자의 연령을 별도로 확인하거나 연령 정보를 수집하도록 현재 봇을 구성하지 않았습니다.</p>
+
+  <h2>9. 방침 변경</h2>
+  <p>봇 기능, 저장 방식 또는 외부 서비스가 변경되면 이 방침도 수정될 수 있습니다. 변경 사항과 최종 수정일은 이 페이지에 게시합니다.</p>
+
+  <div class="note">
+    이 문서는 현재 확인된 봇 코드의 정보 처리 흐름을 바탕으로 만든 기본 안내문입니다. 실제 운영 방식이 바뀌면 문서도 함께 수정해야 합니다. 공개·상업적 운영 또는 Discord 개발자 포털 제출 전에 운영자와 보호자 등 신뢰할 수 있는 성인이 내용을 검토하는 것이 좋습니다.
+  </div>
+
+  <footer>
+    <p>축구봇.01 개인정보 처리방침 · <a href="./">이용약관으로 돌아가기</a></p>
+    <p>운영 문의: 봇이 초대된 Discord 서버의 관리자에게 문의해 주세요.</p>
+  </footer>
+</main>
+</body>
+</html>
